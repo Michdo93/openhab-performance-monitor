@@ -1,0 +1,18 @@
+rule "Perf Stoppuhr DSL"
+when
+    Item Perf_Dsl received command
+then
+    val beginn = ^System::nanoTime
+    val teile = receivedCommand.toString.split(";")
+    val geplant = Long::parseLong(teile.get(0))
+    val arbeit = Integer::parseInt(teile.get(2))
+
+    var summe = 0
+    for (var i = 0; i < arbeit; i++) {
+        summe = (summe + i * 7) % 1000
+    }
+
+    val ende = ^System::nanoTime
+    val zeiten = (beginn - geplant) + ";" + (ende - beginn)
+    Perf_Result.postUpdate("dsl;" + teile.get(1) + ";" + zeiten)
+end

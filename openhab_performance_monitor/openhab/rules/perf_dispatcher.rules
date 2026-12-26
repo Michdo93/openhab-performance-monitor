@@ -1,0 +1,16 @@
+// Setzt den Zeitstempel in der JVM und löst die Testregel aus.
+// So laufen Trigger, Start und Ende auf derselben monotonen Uhr.
+rule "Perf Dispatcher"
+when
+    Item Perf_Start received command
+then
+    val teile = receivedCommand.toString.split(";")
+    val ziel = switch teile.get(0) {
+        case "dsl": Perf_Dsl
+        case "js":  Perf_Js
+        case "py":  Perf_Py
+    }
+    if (ziel !== null) {
+        ziel.sendCommand(^System::nanoTime + ";" + teile.get(1) + ";" + teile.get(2))
+    }
+end

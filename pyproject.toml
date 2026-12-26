@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openhab-performance-monitor"
+dynamic = ["version"]
+description = "Performance tests and monitoring for openHAB: latency, load, spikes, rules - always with CPU, memory and JVM as context."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Michael Christian Dörflinger" }]
+requires-python = ">=3.9"
+dependencies = [
+    "python-openhab-rest-client>=21.4.1",
+    "psutil>=5.9",
+    "tomli>=2; python_version < '3.11'",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Topic :: Home Automation",
+    "Topic :: System :: Benchmark",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+ohperf = "openhab_performance_monitor.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Michdo93/openhab-performance-monitor"
+
+[tool.setuptools]
+packages = ["openhab_performance_monitor"]
+
+[tool.setuptools.package-data]
+openhab_performance_monitor = ["openhab/**/*"]
+
+[tool.setuptools.dynamic]
+version = { attr = "openhab_performance_monitor.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

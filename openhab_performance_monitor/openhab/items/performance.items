@@ -1,0 +1,12 @@
+// Messpunkte für ohperf: nur virtuelle Items, kein Gerät hängt daran
+Group gPerf "Performance-Labor"
+
+// --- Steuerung: ohperf schreibt, die Regeln antworten ---
+String Perf_Start  "Startsignal [%s]"   (gPerf)   // <engine>;<id>;<arbeit>
+String Perf_Dsl    "Trigger DSL [%s]"   (gPerf)   // <nanoTime>;<id>;<arbeit>
+String Perf_Js     "Trigger JS [%s]"    (gPerf)
+String Perf_Py     "Trigger Python [%s]" (gPerf)
+String Perf_Result "Ergebnis [%s]"      (gPerf)   // <engine>;<id>;<warten>;<laufen>
+
+// --- Event-Bus-Test ---
+String Perf_Echo   "Echo [%s]"          (gPerf)
